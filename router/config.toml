@@ -1,0 +1,47 @@
+# Settings for the local-first assistant.
+# Windows paths go in 'single quotes' so backslashes are kept as they are.
+# Relative paths are relative to this file.
+
+[paths]
+notes = '../notes'                     # the folder with your notes
+data = 'data'                          # search index and usage log
+
+[local]
+ollama_url = "http://127.0.0.1:11434"  # must be this computer; anything else is refused
+chat_model = "qwen3.5:9b-q4_K_M"
+embed_model = "nomic-embed-text"
+context_tokens = 8192
+max_answer_tokens = 1500
+timeout_seconds = 300
+
+[search]
+chunk_chars = 1200
+chunk_overlap = 150
+results = 6                            # passages given to the model
+max_per_file = 3                       # stops one textbook crowding out small notes
+min_similarity = 0.55                  # 0 to 1; tune it with: python -m assistant search "..."
+
+[saved_answers]
+enabled = true                         # reuse an earlier answer to the same question
+min_similarity = 0.85                  # how alike two questions must be before comparing them
+max_age_days = 90                      # ask again after this many days; 0 means never
+
+[server]
+port = 8088                            # used by: python -m assistant serve (this computer only)
+check_notes_seconds = 10               # how often serve looks for changed notes; 0 means never
+
+[escalation]
+enabled = false                        # nothing is sent to a paid model while this is false
+confirm = true                         # show the exact text and ask before each send
+provider = ""                          # "anthropic" or "openai"
+model = ""                             # the provider's exact model name
+base_url = ""                          # leave empty for the provider's normal address
+api_key_env = "ROUTER_API_KEY"         # NAME of the environment variable; never put the key here
+max_answer_tokens = 4000
+timeout_seconds = 180
+
+[prices]
+# Optional, US dollars per million tokens, from your provider's price page.
+# With both at 0, the report shows tokens only.
+input_per_million = 0.0
+output_per_million = 0.0

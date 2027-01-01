@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- To rename your assistant, change "My assistant" here and in the two places below. -->
+<title>My assistant</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="brand"><img src="icon.svg" alt="" width="28" height="28"> My assistant</div>
+  <button id="new" type="button">New chat</button>
+  <nav aria-label="Earlier chats"><ul id="chats"></ul></nav>
+  <p id="status"></p>
+</aside>
+
+<main>
+  <header>
+    <button id="menu" type="button" aria-controls="sidebar" aria-expanded="false">Chats</button>
+    <h1 id="title">New chat</h1>
+    <button id="delete" type="button" hidden>Delete chat</button>
+  </header>
+
+  <div id="scroller" tabindex="-1">
+    <section id="welcome">
+      <h2>What do you want to look up?</h2>
+      <p>Your notes are searched first. Everything stays on this computer.</p>
+    </section>
+    <div id="thread" role="log" aria-label="Conversation"></div>
+  </div>
+
+  <form id="form">
+    <p id="problem" role="alert" hidden></p>
+    <div class="box">
+      <label for="text" class="hidden">Message to My assistant</label>
+      <textarea id="text" rows="1" maxlength="20000" placeholder="Ask a question" autofocus></textarea>
+      <button id="send" type="submit">Send</button>
+    </div>
+    <p class="hint">Enter sends. Shift+Enter starts a new line.</p>
+  </form>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-text">
+  <form method="dialog">
+    <p id="confirm-text"></p>
+    <div class="buttons">
+      <button value="no">Keep it</button>
+      <button value="yes" class="danger">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<noscript>This page needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

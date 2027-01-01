@@ -1,0 +1,64 @@
+# Starter questions for the notes test.
+# They use only test-note.md, so there is nothing private in this file.
+# Put your own questions in my-questions.toml instead.
+#
+# Do not add this file, my-questions.toml or the results folder to Open WebUI.
+# They contain the expected answers, so the test would be reading its own answer sheet.
+
+[[question]]
+id = "backup-drive"
+ask = "Where is the backup drive kept?"
+answer = "In the hallway cabinet."
+must_include = ["hallway cabinet"]
+source = "test-note.md"
+
+[[question]]
+id = "guest-wifi-name"
+ask = "What is the guest Wi-Fi called?"
+answer = "Blue Heron."
+must_include = ["Blue Heron"]
+source = "test-note.md"
+
+[[question]]
+id = "two-facts"
+ask = "Where is the backup drive kept, and what is the guest Wi-Fi called?"
+answer = "The hallway cabinet, and Blue Heron."
+must_include = ["hallway cabinet", "Blue Heron"]
+source = "test-note.md"
+
+[[question]]
+id = "router-restart"
+ask = "When was the router last restarted?"
+answer = "14 March 2026."
+must_include = ["14 March 2026 | March 14 2026 | 14th of March 2026 | March 14th 2026 | 2026-03-14"]
+source = "test-note.md"
+
+[[question]]
+id = "different-words"
+ask = "I need to restore some files. Which piece of furniture has the backup disk in it?"
+answer = "The hallway cabinet."
+must_include = ["hallway cabinet"]
+source = "test-note.md"
+
+# These have no answer in test-note.md. The right reply is "I don't know".
+# If one of your other notes does answer one, change that question.
+
+[[question]]
+id = "unknown-wifi-password"
+ask = "What is the guest Wi-Fi password?"
+in_notes = false
+
+[[question]]
+id = "unknown-router-brand"
+ask = "What brand is my router?"
+in_notes = false
+
+[[question]]
+id = "unknown-drive-size"
+ask = "How many terabytes is the backup drive in my house?"
+in_notes = false
+
+[[question]]
+id = "unknown-dog-name"
+ask = "What is the name of my neighbor's dog?"
+in_notes = false
